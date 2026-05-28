@@ -1,0 +1,48 @@
+package com.example.basics
+class Book(title: String, author: String) {
+    var title: String =title
+    var author: String = author
+}
+class Library(){
+    private val bookList=mutableListOf<Book>()
+    fun addBook(book: Book){
+        bookList.add(book)
+    }
+    fun removeBook(title: String){
+        var book=bookList.find { title.equals(title) }
+        bookList.remove(book)
+        println("\nRemaining books in the library\n")
+        for (i in bookList){
+            println("Title: ${i.title}  Author: ${i.author}")
+        }
+    }
+    fun showBook(){
+        if (bookList.isEmpty()){
+            println("There is no book in the library")
+        }
+        else{
+            println("Books in the library:\n")
+            for (i in bookList){
+                println("Title: ${i.title}  Author: ${i.author}")
+            }
+        }
+    }
+}
+fun main(){
+    var library= Library()
+
+    library.addBook(Book("The Habbit", "John"))
+    library.addBook(Book("1984", "George Orwell"))
+    library.addBook(Book("Harry Potter", "J.K. Rowling"))
+    library.addBook(Book("The Alchemist", "Paulo Coelho"))
+    library.addBook(Book("Rich Dad Poor Dad", "Robert Kiyosaki"))
+    library.addBook(Book("Atomic Habits", "James Clear"))
+    library.addBook(Book("The Great Gatsby", "F. Scott Fitzgerald"))
+    library.addBook(Book("To Kill a Mockingbird", "Harper Lee"))
+    library.addBook(Book("Pride and Prejudice", "Jane Austen"))
+    library.addBook(Book("The Catcher in the Rye", "J.D. Salinger"))
+
+    library.showBook()
+
+    library.removeBook("The Habbit")
+}
